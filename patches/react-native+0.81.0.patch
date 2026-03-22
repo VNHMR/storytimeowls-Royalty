@@ -1,0 +1,52 @@
+diff --git a/node_modules/react-native/scripts/.packager.env b/node_modules/react-native/scripts/.packager.env
+new file mode 100644
+index 0000000..361f5fb
+--- /dev/null
++++ b/node_modules/react-native/scripts/.packager.env
+@@ -0,0 +1 @@
++export RCT_METRO_PORT=8081
+diff --git a/node_modules/react-native/src/private/specs_DEPRECATED/modules/NativeDevSettings.js b/node_modules/react-native/src/private/specs_DEPRECATED/modules/NativeDevSettings.js
+index 02de039..ae13936 100644
+--- a/node_modules/react-native/src/private/specs_DEPRECATED/modules/NativeDevSettings.js
++++ b/node_modules/react-native/src/private/specs_DEPRECATED/modules/NativeDevSettings.js
+@@ -11,6 +11,7 @@
+ import type {TurboModule} from '../../../../Libraries/TurboModule/RCTExport';
+ 
+ import * as TurboModuleRegistry from '../../../../Libraries/TurboModule/TurboModuleRegistry';
++import NativeModules from '../../../../Libraries/BatchedBridge/NativeModules';
+ 
+ export interface Spec extends TurboModule {
+   +reload: () => void;
+@@ -30,4 +31,31 @@ export interface Spec extends TurboModule {
+   +setIsShakeToShowDevMenuEnabled: (enabled: boolean) => void;
+ }
+ 
+-export default (TurboModuleRegistry.getEnforcing<Spec>('DevSettings'): Spec);
++// Try TurboModuleRegistry first (New Architecture), fallback to NativeModules (Legacy Architecture)
++let NativeDevSettings: Spec;
++try {
++  NativeDevSettings = TurboModuleRegistry.getEnforcing<Spec>('DevSettings');
++} catch (e) {
++  // Fallback to NativeModules for Legacy Architecture
++  if (NativeModules && NativeModules.DevSettings) {
++    NativeDevSettings = (NativeModules.DevSettings: any);
++  } else {
++    // Last resort: create a no-op implementation to prevent crashes
++    // This can happen if the bundle is loaded before native modules are initialized
++    NativeDevSettings = ({
++      reload: () => {},
++      reloadWithReason: () => {},
++      onFastRefresh: () => {},
++      setHotLoadingEnabled: () => {},
++      setProfilingEnabled: () => {},
++      toggleElementInspector: () => {},
++      addMenuItem: () => {},
++      openDebugger: () => {},
++      addListener: () => {},
++      removeListeners: () => {},
++      setIsShakeToShowDevMenuEnabled: () => {},
++    }: any);
++  }
++}
++
++export default NativeDevSettings;

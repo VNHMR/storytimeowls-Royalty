@@ -1,0 +1,423 @@
+# StoryTimeOwls React Native Project - Cursor Rules
+
+## Project Overview
+
+This is a React Native application (version 0.72.9) for a children's storytime app with audio/video capabilities, family management, and subscription features.
+
+## File Organization & Naming Conventions
+
+### Directory Structure
+
+- `screens/` - Main screen components organized by feature
+- `components/` - Reusable UI components
+- `constants/` - App-wide constants, themes, and configurations
+- `services/` - API services and business logic
+- `navigation/` - Navigation configuration
+- `assets/` - Images, fonts, icons, and media files
+- `utils/` - Utility functions and helpers
+
+### File Naming
+
+- **Components**: PascalCase (e.g., `SendRequestModal.jsx`, `CommonHeader.jsx`)
+- **Screens**: PascalCase (e.g., `BookShelfChild.js`, `Login.js`)
+- **Services**: camelCase (e.g., `coreService.js`, `authService.js`)
+- **Constants**: camelCase (e.g., `styling.js`, `theme.ts`)
+- **Utilities**: camelCase (e.g., `responsive.js`, `utilities.js`)
+
+## Coding Standards
+
+### JavaScript/JSX Standards
+
+- Use **functional components** with hooks (useState, useEffect, etc.)
+- Prefer **arrow functions** for component definitions
+- Use **const** for variables that won't be reassigned
+- Use **let** only when necessary for reassignment
+- Always use **semicolons** at the end of statements
+
+### React Native Specific
+
+- Use **StyleSheet.create()** for all styles
+- Prefer **flexbox** for layouts over absolute positioning
+- Use **Platform.OS** checks for platform-specific code
+- Implement **responsive design** using Dimensions API
+- Use **TouchableOpacity** for touchable elements
+
+### State Management
+
+- Use **useState** for local component state
+- Use **useEffect** for side effects and API calls
+- Implement **proper error handling** in async operations
+- Use **try-catch** blocks for error handling
+
+### API & Services
+
+- Use **async/await** syntax for API calls
+- Implement **proper loading states** during API calls
+- Handle **error states** gracefully with user feedback
+- Use **token-based authentication** for API requests
+
+## Component Structure
+
+### Component Template
+
+```jsx
+import React, { useState, useEffect } from "react";
+import {
+  View,
+  Text,
+  TouchableOpacity,
+  StyleSheet,
+  // other imports
+} from "react-native";
+import { COLORS, icons } from "../../constants";
+import { typography } from "../../constants/theme/theme";
+
+const ComponentName = ({ prop1, prop2, onAction }) => {
+  const [state, setState] = useState(initialValue);
+
+  useEffect(() => {
+    // side effects
+  }, [dependencies]);
+
+  const handleAction = () => {
+    // action logic
+  };
+
+  return <View style={styles.container}>{/* component content */}</View>;
+};
+
+export default ComponentName;
+
+const styles = StyleSheet.create({
+  container: {
+    // styles
+  },
+});
+```
+
+### Props & PropTypes
+
+- Use **destructuring** for props
+- Implement **default props** when appropriate
+- Use **callback props** for parent-child communication
+- Keep props **minimal and focused**
+
+## Styling Standards
+
+### Theme System
+
+- Use **COLORS** constant for all color values
+- Use **typography** constant for font families and sizes
+- Use **spacing** constant for consistent margins/padding
+- Implement **dark/light theme support** where applicable
+
+### StyleSheet Guidelines
+
+- Group related styles together
+- Use **semantic naming** for style properties
+- Implement **responsive styles** using responsive utilities
+- Use **StyleSheet.flatten()** sparingly
+
+### Color Usage
+
+- Primary: `COLORS.progressBar` (brand color)
+- Secondary: `COLORS.lightGray`
+- Text: `COLORS.text2` (primary), `COLORS.gray` (secondary)
+- Background: `COLORS.white`, `COLORS.black`
+- Accent: `COLORS.transparent`
+
+## Performance Guidelines
+
+### React Native Optimization
+
+- Use **useCallback** for expensive functions passed as props
+- Use **useMemo** for expensive calculations
+- Implement **FlatList** for long lists instead of ScrollView
+- Use **Image.prefetch()** for critical images
+- Implement **lazy loading** for non-critical components
+
+### Memory Management
+
+- Clean up **event listeners** in useEffect cleanup
+- Clear **timers and intervals** properly
+- Use **React.memo()** for expensive components
+- Implement **proper navigation lifecycle** management
+
+## Error Handling
+
+### API Error Handling
+
+```jsx
+try {
+  const response = await apiCall();
+  // handle success
+} catch (error) {
+  console.log("API Error:", error);
+  // show user-friendly error message
+  // implement retry logic if appropriate
+}
+```
+
+### User Experience
+
+- Show **loading indicators** during async operations
+- Display **user-friendly error messages**
+- Implement **retry mechanisms** for failed operations
+- Provide **fallback UI** for error states
+
+## Testing Standards
+
+### Jest Configuration
+
+- Use **@testing-library/react-native** for component testing
+- Write **unit tests** for utility functions
+- Test **component rendering** and user interactions
+- Mock **external dependencies** and API calls
+
+### Test File Naming
+
+- Test files: `ComponentName.test.js` or `ComponentName.test.tsx`
+- Test utilities: `__tests__/` directory
+- Mock files: `__mocks__/` directory
+
+## Accessibility
+
+### React Native Accessibility
+
+- Use **accessibilityLabel** for screen readers
+- Implement **accessibilityHint** for complex interactions
+- Use **accessibilityRole** for semantic meaning
+- Test with **VoiceOver** (iOS) and **TalkBack** (Android)
+
+## Security Guidelines
+
+### Data Protection
+
+- Never **hardcode API keys** in source code
+- Use **environment variables** for sensitive data
+- Implement **secure storage** for user tokens
+- Validate **user input** before processing
+
+### Authentication
+
+- Use **secure token storage** (AsyncStorage with encryption)
+- Implement **token refresh** mechanisms
+- Handle **session expiration** gracefully
+- Use **HTTPS** for all API communications
+
+## Documentation
+
+### Code Comments
+
+- Comment **complex business logic**
+- Document **API integration points**
+- Explain **platform-specific implementations**
+- Use **JSDoc** format for function documentation
+
+### README Files
+
+- Maintain **component documentation** in doc/ directory
+- Document **API endpoints** and usage
+- Include **setup instructions** for new developers
+- Document **deployment procedures**
+
+## Git & Version Control
+
+### Commit Messages
+
+- Use **conventional commit format**
+- Prefix with **type** (feat, fix, docs, style, refactor, test, chore)
+- Write **descriptive commit messages**
+- Reference **issue numbers** when applicable
+
+### Branch Naming
+
+- Feature branches: `feature/component-name`
+- Bug fixes: `fix/issue-description`
+- Hotfixes: `hotfix/critical-fix`
+- Release branches: `release/version-number`
+
+## Dependencies & Packages
+
+### Package Management
+
+- Use **yarn** as the primary package manager
+- Keep **dependencies up to date**
+- Document **peer dependencies** clearly
+- Use **exact versions** for critical packages
+
+### Native Dependencies
+
+- Document **iOS/Android specific setup**
+- Include **linking instructions** for native modules
+- Document **permission requirements**
+- Maintain **Podfile.lock** and **gradle.lock** files
+
+## Build & Deployment
+
+### Build Configuration
+
+- Use **metro.config.js** for bundler configuration
+- Configure **babel.config.js** for transpilation
+- Set up **environment-specific builds**
+- Implement **code signing** for production builds
+
+### Platform Specific
+
+- iOS: Use **Xcode** for iOS builds and deployment
+- Android: Use **Gradle** for Android builds
+- Implement **platform-specific optimizations**
+- Handle **device-specific features** appropriately
+
+## Code Quality
+
+### Linting & Formatting
+
+- Use **ESLint** with React Native configuration
+- Use **Prettier** for code formatting
+- Implement **pre-commit hooks** for code quality
+- Maintain **consistent code style** across the project
+
+### Code Review
+
+- Review **all pull requests** before merging
+- Check for **performance implications**
+- Verify **accessibility compliance**
+- Ensure **proper error handling**
+
+## Mobile-Specific Considerations
+
+### Platform Differences
+
+- Handle **iOS vs Android** differences gracefully
+- Use **Platform.select()** for platform-specific code
+- Test on **both platforms** regularly
+- Implement **platform-specific UI patterns**
+
+### Device Compatibility
+
+- Support **different screen sizes** and densities
+- Handle **orientation changes** appropriately
+- Test on **various device types**
+- Implement **responsive design** principles
+
+## Audio/Video Features
+
+### Media Handling
+
+- Use **react-native-video** for video playback
+- Implement **react-native-sound** for audio
+- Handle **media permissions** properly
+- Implement **background audio** when required
+
+### Recording Features
+
+- Use **react-native-audio-recorder-player** for recording
+- Handle **recording permissions** appropriately
+- Implement **audio quality settings**
+- Provide **recording feedback** to users
+
+## Family & User Management
+
+### User Roles
+
+- Implement **parent/child role separation**
+- Handle **family member permissions**
+- Manage **user authentication states**
+- Implement **role-based access control**
+
+### Data Privacy
+
+- Protect **child user data** according to regulations
+- Implement **parental controls**
+- Handle **data sharing** between family members
+- Maintain **user privacy** standards
+
+## Subscription & Payment
+
+### In-App Purchases
+
+- Use **react-native-iap** for purchases
+- Implement **receipt validation**
+- Handle **subscription states**
+- Provide **purchase restoration** functionality
+
+### Payment Security
+
+- Use **Stripe** for payment processing
+- Implement **secure payment flows**
+- Handle **payment failures** gracefully
+- Maintain **PCI compliance** standards
+
+## Performance Monitoring
+
+### App Performance
+
+- Monitor **app launch time**
+- Track **screen rendering performance**
+- Monitor **memory usage**
+- Implement **performance metrics** collection
+
+### User Experience
+
+- Track **user engagement** metrics
+- Monitor **crash rates** and errors
+- Measure **feature adoption** rates
+- Implement **user feedback** collection
+
+## Emergency & Maintenance
+
+### Critical Issues
+
+- Document **emergency procedures**
+- Maintain **rollback procedures**
+- Implement **hotfix deployment** process
+- Have **incident response** plan ready
+
+### Maintenance
+
+- Schedule **regular dependency updates**
+- Plan **technical debt** reduction
+- Maintain **code quality** standards
+- Update **documentation** regularly
+
+## Compliance & Legal
+
+### Children's Privacy
+
+- Follow **COPPA guidelines** for child users
+- Implement **parental consent** mechanisms
+- Handle **data retention** appropriately
+- Maintain **privacy policy** compliance
+
+### Accessibility Compliance
+
+- Follow **WCAG guidelines** for accessibility
+- Implement **screen reader support**
+- Ensure **keyboard navigation** support
+- Test **accessibility features** regularly
+
+## Future Considerations
+
+### Scalability
+
+- Design for **user growth**
+- Plan for **feature expansion**
+- Consider **internationalization** needs
+- Plan for **multi-platform** expansion
+
+### Technology Evolution
+
+- Stay updated with **React Native releases**
+- Monitor **ecosystem changes**
+- Plan for **major version upgrades**
+- Evaluate **new technologies** regularly
+
+---
+
+_This file should be updated as the project evolves and new patterns emerge._
+description:
+globs:
+alwaysApply: true
+
+---

@@ -1,0 +1,14 @@
+diff --git a/node_modules/react-native-mmkv/NitroMmkv.podspec b/node_modules/react-native-mmkv/NitroMmkv.podspec
+index aacc069..a9036f7 100644
+--- a/node_modules/react-native-mmkv/NitroMmkv.podspec
++++ b/node_modules/react-native-mmkv/NitroMmkv.podspec
+@@ -25,7 +25,8 @@ Pod::Spec.new do |s|
+   # Add MMKV Core dependency
++  # Require >= 2.2.0 to ensure C++ API with std::string keys is available
+   s.compiler_flags = '-x objective-c++'
+   s.libraries    = 'z', 'c++'
+-  s.dependency 'MMKVCore', '2.2.4'
++  s.dependency 'MMKVCore', '~> 2.2.0'
+ 
+   # TODO: Remove when no one uses RN 0.79 anymore
+   # Add support for React Native 0.79 or below

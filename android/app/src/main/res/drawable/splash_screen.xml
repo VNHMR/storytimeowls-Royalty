@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    
+    <item>
+        <bitmap
+            android:src="@drawable/splash_screen_bg"
+            android:gravity="fill" />
+    </item>
+    <item>
+        <bitmap
+            android:src="@drawable/new_logo"
+            android:gravity="center_horizontal|center_vertical"
+            android:tileMode="disabled"/>
+    </item>
+
+</layer-list>

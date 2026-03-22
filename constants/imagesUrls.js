@@ -1,0 +1,15 @@
+export const userTypeFamily = require("../assets/images/usertype_family.png");
+export const userTypeGuest = require("../assets/images/usertype_guest.png");
+export const guestLogo = require("../assets/images/gift_logo.png");
+export const greenBird = require("../assets/images/green_bird.png");
+export const greenBird2 = require("../assets/images/green_bird2.png");
+export const owlGroup = require("../assets/images/owl_group.png");
+export const book1 = require("../assets/images/book1.jpg");
+export const book2 = require("../assets/images/book2.png");
+export const book3 = require("../assets/images/book3.png");
+export const book4 = require("../assets/images/book4.png");
+export const child1 = require("../assets/images/child1.png");
+export const child2 = require("../assets/images/child2.png");
+export const child3 = require("../assets/images/child3.png");
+export const book_end = require("../assets/images/book_end.png");
+export const bg_img= require("../assets/images/background_image_butterfly.png");

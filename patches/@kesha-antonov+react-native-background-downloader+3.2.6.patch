@@ -1,0 +1,12 @@
+diff --git a/node_modules/@kesha-antonov/react-native-background-downloader/react-native-background-downloader.podspec b/node_modules/@kesha-antonov/react-native-background-downloader/react-native-background-downloader.podspec
+index 14d42ea..785ecb8 100644
+--- a/node_modules/@kesha-antonov/react-native-background-downloader/react-native-background-downloader.podspec
++++ b/node_modules/@kesha-antonov/react-native-background-downloader/react-native-background-downloader.podspec
+@@ -14,5 +14,6 @@ Pod::Spec.new do |s|
+   s.requires_arc = true
+ 
+   s.dependency 'React-Core'
+-  s.dependency 'MMKV', '~> 2.0.2'
++  # Updated to ~> 2.2.0 to align with react-native-mmkv and Podfile requirements
++  s.dependency 'MMKV', '~> 2.2.0'
+ end
